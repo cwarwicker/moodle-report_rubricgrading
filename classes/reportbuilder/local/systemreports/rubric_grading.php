@@ -323,7 +323,7 @@ class rubric_grading extends system_report {
                 ->set_type(column::TYPE_FLOAT)
                 ->set_is_sortable(false);
             if (!$plugin->override_column("crit{$n}_score", $col, $alias)) {
-                $col->add_callback(static function (?float $v): string {
+                $col->add_callback(static function (?float $v): ?string {
                     return $v !== null ? format_float($v, 2) : '';
                 });
             }
@@ -343,7 +343,7 @@ class rubric_grading extends system_report {
                     ->set_type(column::TYPE_LONGTEXT)
                     ->set_is_sortable(false));
                 if (!$plugin->override_column("crit{$n}_leveldef", $col, $alias)) {
-                    $col->add_callback(static function (?string $v): string {
+                    $col->add_callback(static function (?string $v): ?string {
                         return $v;
                     });
                 }
@@ -363,7 +363,7 @@ class rubric_grading extends system_report {
                 ->set_type(column::TYPE_LONGTEXT)
                 ->set_is_sortable(false);
             if (!$plugin->override_column("crit{$n}_remark", $col, $alias)) {
-                $col->add_callback(static function (?string $v): string {
+                $col->add_callback(static function (?string $v): ?string {
                     return $v;
                 });
             }
@@ -380,7 +380,7 @@ class rubric_grading extends system_report {
             ->set_type(column::TYPE_LONGTEXT)
             ->set_is_sortable(false));
         if (!$plugin->override_column('overallfeedback', $col, $alias)) {
-            $col->add_callback(static function (?string $v): string {
+            $col->add_callback(static function (?string $v): ?string {
                 return $v;
             });
         }
