@@ -330,7 +330,7 @@ class rubric_grading extends system_report {
             $this->add_column($col);
 
             if ($plugin->method_has_level_definitions()) {
-                $this->add_column((new column(
+                $col = ((new column(
                     "crit{$n}_leveldef",
                     new lang_string(
                         'criterioncolumn',
@@ -342,9 +342,15 @@ class rubric_grading extends system_report {
                     ->add_field("{$alias}.crit{$n}_leveldef")
                     ->set_type(column::TYPE_LONGTEXT)
                     ->set_is_sortable(false));
+                if (!$plugin->override_column("crit{$n}_leveldef", $col, $alias)) {
+                    $col->add_callback(static function (?string $v): string {
+                        return $v;
+                    });
+                }
+                $this->add_column($col);
             }
 
-            $this->add_column((new column(
+            $col = (new column(
                 "crit{$n}_remark",
                 new lang_string(
                     'criterioncolumn',
@@ -355,11 +361,17 @@ class rubric_grading extends system_report {
             ))
                 ->add_field("{$alias}.crit{$n}_remark")
                 ->set_type(column::TYPE_LONGTEXT)
-                ->set_is_sortable(false));
+                ->set_is_sortable(false);
+            if (!$plugin->override_column("crit{$n}_remark", $col, $alias)) {
+                $col->add_callback(static function (?string $v): string {
+                    return $v;
+                });
+            }
+            $this->add_column($col);
         }
 
         // 3. Overall feedback.
-        $this->add_column((new column(
+        $col = ((new column(
             'overallfeedback',
             new lang_string('overallfeedback', 'report_rubricgrading'),
             self::ENTITY
@@ -367,6 +379,12 @@ class rubric_grading extends system_report {
             ->add_field("{$alias}.overallfeedback")
             ->set_type(column::TYPE_LONGTEXT)
             ->set_is_sortable(false));
+        if (!$plugin->override_column('overallfeedback', $col, $alias)) {
+            $col->add_callback(static function (?string $v): string {
+                return $v;
+            });
+        }
+        $this->add_column($col);
 
         // 4. Grade.
         $gradecol = (new column(

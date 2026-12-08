@@ -29,8 +29,24 @@ use stdClass;
 
 // Not included when exporting a reportbuilder report.
 require_once $CFG->dirroot . '/grade/grading/lib.php';
+require_once $CFG->dirroot . '/mod/assign/locallib.php';
 
 class assign extends plugin_base {
+    /** @var \assign The assign module instance. */
+    protected \assign $assign;
+
+    /**
+     * Get the assign object, loading it on first use.
+     * @return \assign
+     */
+    protected function get_assign(): \assign {
+        if (!isset($this->assign)) {
+            $this->assign = new \assign($this->cm->context, $this->cm, $this->cm->get_course());
+
+        }
+        return $this->assign;
+    }
+
     #[\Override]
     protected function load_grading_manager(): void {
         $this->gradingmanager = get_grading_manager($this->cm->context, 'mod_assign', 'submissions');
@@ -167,4 +183,23 @@ class assign extends plugin_base {
         return $row->userid;
     }
 
+    #[\Override]
+    public function alter(stdClass &$row): bool {
+        // Are student names hidden?
+        if ($this->get_assign()->is_blind_marking()) {
+            $anon = get_string('participant', 'mod_assign') .
+                ' ' . \assign::get_uniqueid_for_user_static($this->cm->instance, $row->userid);
+            $row->firstname = '';
+            $row->lastname = '';
+            $row->firstnamephonetic = '';
+            $row->lastnamephonetic = '';
+            $row->middlename = '';
+            $row->alternatename = '';
+            $row->email = '';
+            $row->idnumber = '';
+            $row->username = '';
+            $row->fullname = $anon;
+        }
+        return true;
+    }
 }
