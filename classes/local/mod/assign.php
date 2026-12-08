@@ -42,7 +42,6 @@ class assign extends plugin_base {
     protected function get_assign(): \assign {
         if (!isset($this->assign)) {
             $this->assign = new \assign($this->cm->context, $this->cm, $this->cm->get_course());
-
         }
         return $this->assign;
     }
