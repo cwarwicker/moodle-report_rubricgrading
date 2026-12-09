@@ -24,9 +24,8 @@
 
 declare(strict_types=1);
 
-namespace reportbuilder\local\systemreports;
+namespace report_rubricgrading;
 
-use advanced_testcase;
 use context_module;
 use core_reportbuilder\system_report_factory;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -48,7 +47,7 @@ require_once($CFG->dirroot . '/mod/assign/locallib.php');
  *
  * @covers \report_rubricgrading\reportbuilder\local\systemreports\rubric_grading
  */
-final class blind_marking_test extends advanced_testcase {
+final class blind_marking_test extends \advanced_testcase {
     public function test_blind_marking_hides_student_from_teacher(): void {
         $this->resetAfterTest();
         $setup = $this->setup_graded_assignment(['blindmarking' => 1]);

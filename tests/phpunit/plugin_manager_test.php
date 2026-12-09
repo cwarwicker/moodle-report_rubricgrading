@@ -24,10 +24,11 @@
 
 declare(strict_types=1);
 
-
+namespace report_rubricgrading;
 use report_rubricgrading\local\mod\assign;
+use cm_info;
 
-final class plugin_manager_test extends advanced_testcase {
+final class plugin_manager_test extends \advanced_testcase {
     public function test_is_activity_supported_uses_plugin_config(): void {
         $this->resetAfterTest();
 

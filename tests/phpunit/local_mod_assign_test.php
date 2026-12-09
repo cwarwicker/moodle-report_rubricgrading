@@ -24,10 +24,11 @@
 
 declare(strict_types=1);
 
-
+namespace report_rubricgrading;
 use report_rubricgrading\local\mod\assign;
+use cm_info;
 
-final class local_mod_assign_test extends advanced_testcase {
+final class local_mod_assign_test extends \advanced_testcase {
     public function test_get_row_key_uses_userid(): void {
         $this->resetAfterTest();
 

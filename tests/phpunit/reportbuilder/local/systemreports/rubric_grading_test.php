@@ -24,7 +24,7 @@
 
 declare(strict_types=1);
 
-namespace reportbuilder\local\systemreports;
+namespace report_rubricgrading;
 
 use advanced_testcase;
 use cm_info;
@@ -50,7 +50,7 @@ require_once($CFG->dirroot . '/mod/assign/locallib.php');
  * Tests for rubric_grading.
  */
 #[CoversClass(rubric_grading::class)]
-final class rubric_grading_test extends advanced_testcase {
+final class rubric_grading_test extends \advanced_testcase {
     /**
      * Text columns are nullable in the pivot table, so their default formatting must accept null.
      */
