@@ -24,11 +24,7 @@
 
 declare(strict_types=1);
 
-namespace report_rubricgrading;
 
-use advanced_testcase;
-use cm_info;
-use ReflectionMethod;
 use report_rubricgrading\local\mod\assign;
 
 final class local_mod_assign_test extends advanced_testcase {

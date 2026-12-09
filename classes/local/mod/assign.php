@@ -185,7 +185,10 @@ class assign extends plugin_base {
     #[\Override]
     public function alter(stdClass &$row): bool {
         // Are student names hidden?
-        if ($this->get_assign()->is_blind_marking()) {
+        if (
+            $this->get_assign()->is_blind_marking() &&
+            !has_capability('mod/assign:viewblinddetails', $this->get_assign()->get_context())
+        ) {
             $anon = get_string('participant', 'mod_assign') .
                 ' ' . \assign::get_uniqueid_for_user_static($this->cm->instance, $row->userid);
             $row->firstname = '';
